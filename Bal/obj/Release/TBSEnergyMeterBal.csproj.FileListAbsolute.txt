@@ -1,0 +1,7 @@
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Release\Bal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Release\Bal.pdb
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Release\Dal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Release\Dal.pdb
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Release\TBSEnergyMeterBal.csprojResolveAssemblyReference.cache
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Release\Bal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Release\Bal.pdb

@@ -1,0 +1,17 @@
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Bal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Bal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Dal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Newtonsoft.Json.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Dal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Newtonsoft.Json.xml
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\TBSEnergyMeterBal.csprojResolveAssemblyReference.cache
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\Bal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\Bal.pdb
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Debug\Bal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Debug\Bal.pdb
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Debug\Dal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\bin\Debug\Dal.pdb
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Debug\TBSEnergyMeterBal.csprojResolveAssemblyReference.cache
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Debug\Bal.dll
+C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Bal\obj\Debug\Bal.pdb

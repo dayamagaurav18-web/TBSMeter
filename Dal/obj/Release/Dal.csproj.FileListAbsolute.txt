@@ -1,0 +1,9 @@
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\bin\Release\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\bin\Release\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\obj\Release\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\obj\Release\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\obj\Release\Dal.csprojResolveAssemblyReference.cache
+F:\TBS\login\TheSocietyNavigator\Dal\bin\Release\Dal.dll
+F:\TBS\login\TheSocietyNavigator\Dal\bin\Release\Dal.pdb
+F:\TBS\login\TheSocietyNavigator\Dal\obj\Release\Dal.dll
+F:\TBS\login\TheSocietyNavigator\Dal\obj\Release\Dal.pdb

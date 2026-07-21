@@ -1,0 +1,32 @@
+C:\Users\SMART\Documents\Visual Studio 2010\Projects\ClientInformation\Dal\bin\Debug\Dal.dll
+C:\Users\SMART\Documents\Visual Studio 2010\Projects\ClientInformation\Dal\bin\Debug\Dal.pdb
+C:\Users\SMART\Documents\Visual Studio 2010\Projects\ClientInformation\Dal\obj\Debug\Dal.dll
+C:\Users\SMART\Documents\Visual Studio 2010\Projects\ClientInformation\Dal\obj\Debug\Dal.pdb
+C:\Users\user\Desktop\New folder (6)\Dal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\New folder (6)\Dal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\New folder (6)\Dal\obj\Debug\Dal.dll
+C:\Users\user\Desktop\New folder (6)\Dal\obj\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\Dal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Dal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\Dal\obj\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Dal\obj\Debug\Dal.pdb
+D:\TheSocietyNavigator\Dal\bin\Debug\Dal.dll
+D:\TheSocietyNavigator\Dal\bin\Debug\Dal.pdb
+D:\TheSocietyNavigator\Dal\obj\Debug\Dal.dll
+D:\TheSocietyNavigator\Dal\obj\Debug\Dal.pdb
+D:\20062025\TheSocietyNavigator\Dal\bin\Debug\Dal.dll
+D:\20062025\TheSocietyNavigator\Dal\bin\Debug\Dal.pdb
+D:\20062025\TheSocietyNavigator\Dal\obj\Debug\Dal.dll
+D:\20062025\TheSocietyNavigator\Dal\obj\Debug\Dal.pdb
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Dal\bin\Debug\Dal.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Dal\bin\Debug\Dal.pdb
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Dal\obj\Debug\Dal.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Dal\obj\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\obj\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Dal\obj\Debug\Dal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Dal\bin\Debug\Dal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Dal\bin\Debug\Dal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Dal\obj\Debug\Dal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Dal\obj\Debug\Dal.pdb

@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F923FBFE-270B-4F21-AF31-D21A5D1304C0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Bal</RootNamespace>
+    <AssemblyName>Bal</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto">
+      <HintPath>..\..\..\..\..\Desktop\dll\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\..\..\..\Desktop\dll\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="system.text.Json">
+      <HintPath>..\..\..\..\..\Desktop\dll\system.text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsEnergyFormulaManage.cs" />
+    <Compile Include="clsExecutiveDashboard.cs" />
+    <Compile Include="clsExecutiveDashboardConsumptionOfSystems.cs" />
+    <Compile Include="clsExecutiveDashboardDemandProfile.cs" />
+    <Compile Include="clsExecutiveDashboardMonthlyConsumptionTrend.cs" />
+    <Compile Include="clsExecutiveDashboardTargetVsActual.cs" />
+    <Compile Include="clsGetChilledWaterSystemStatus.cs" />
+    <Compile Include="clsGetHeatWaterSystemStatus.cs" />
+    <Compile Include="clsGetHotWaterSystemInformation.cs" />
+    <Compile Include="clsGetMachineName.cs" />
+    <Compile Include="clsGetMachineShiftConsumption.cs" />
+    <Compile Include="clsGetSystemAlerts.cs" />
+    <Compile Include="clsGetThermalEnergySummary.cs" />
+    <Compile Include="clsLoadExecutiveDashboardCardInformation.cs" />
+    <Compile Include="clsMachineMonitoring.cs" />
+    <Compile Include="clsCommon.cs" />
+    <Compile Include="clsEncryption.cs" />
+    <Compile Include="clsEnergyMix.cs" />
+    <Compile Include="clsErrorLog.cs" />
+    <Compile Include="clsPeakDemandInformation.cs" />
+    <Compile Include="clsPlant.cs" />
+    <Compile Include="clsLoginUserDetails.cs" />
+    <Compile Include="clsMenu.cs" />
+    <Compile Include="clsMessage.cs" />
+    <Compile Include="clsPlantLiveEnergyMetrics.cs" />
+    <Compile Include="clsPowerQualityDashboard.cs" />
+    <Compile Include="clsShiftEnergyConsumption.cs" />
+    <Compile Include="clsSolarGenerationChart.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SqlDataReaderExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dal\TBSEnergyMeterDal.csproj">
+      <Project>{953C90A1-6C8D-4DAD-9679-90D1777C75A8}</Project>
+      <Name>TBSEnergyMeterDal</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

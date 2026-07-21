@@ -1,0 +1,1 @@
+The target principal name is incorrect.  Cannot generate SSPI context.

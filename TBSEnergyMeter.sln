@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "TBSEnergyMeter", "TBSEnergyMeter\", "{85D1CB0C-C650-4604-BF39-EBDABFAF50C2}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/TBSEnergyMeter"
+		Debug.AspNetCompiler.PhysicalPath = "TBSEnergyMeter\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\TBSEnergyMeter\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/TBSEnergyMeter"
+		Release.AspNetCompiler.PhysicalPath = "TBSEnergyMeter\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\TBSEnergyMeter\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "7426"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TBSEnergyMeterBal", "Bal\TBSEnergyMeterBal.csproj", "{F923FBFE-270B-4F21-AF31-D21A5D1304C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TBSEnergyMeterDal", "Dal\TBSEnergyMeterDal.csproj", "{953C90A1-6C8D-4DAD-9679-90D1777C75A8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{85D1CB0C-C650-4604-BF39-EBDABFAF50C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85D1CB0C-C650-4604-BF39-EBDABFAF50C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85D1CB0C-C650-4604-BF39-EBDABFAF50C2}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{85D1CB0C-C650-4604-BF39-EBDABFAF50C2}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{F923FBFE-270B-4F21-AF31-D21A5D1304C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F923FBFE-270B-4F21-AF31-D21A5D1304C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F923FBFE-270B-4F21-AF31-D21A5D1304C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F923FBFE-270B-4F21-AF31-D21A5D1304C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{953C90A1-6C8D-4DAD-9679-90D1777C75A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{953C90A1-6C8D-4DAD-9679-90D1777C75A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{953C90A1-6C8D-4DAD-9679-90D1777C75A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{953C90A1-6C8D-4DAD-9679-90D1777C75A8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

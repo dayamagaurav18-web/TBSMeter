@@ -1,0 +1,65 @@
+C:\Users\user\Desktop\New folder (6)\Bal\bin\Debug\Bal.dll
+C:\Users\user\Desktop\New folder (6)\Bal\bin\Debug\Bal.pdb
+C:\Users\user\Desktop\New folder (6)\Bal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\New folder (6)\Bal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\New folder (6)\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+C:\Users\user\Desktop\New folder (6)\Bal\obj\Debug\Bal.dll
+C:\Users\user\Desktop\New folder (6)\Bal\obj\Debug\Bal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\Bal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\Bal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\itextsharp.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\itextsharp.xmlworker.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\obj\Debug\Bal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\Bal\obj\Debug\Bal.pdb
+D:\TheSocietyNavigator\Bal\bin\Debug\Bal.dll
+D:\TheSocietyNavigator\Bal\bin\Debug\Bal.pdb
+D:\TheSocietyNavigator\Bal\bin\Debug\BouncyCastle.Crypto.dll
+D:\TheSocietyNavigator\Bal\bin\Debug\Dal.dll
+D:\TheSocietyNavigator\Bal\bin\Debug\itextsharp.dll
+D:\TheSocietyNavigator\Bal\bin\Debug\itextsharp.xmlworker.dll
+D:\TheSocietyNavigator\Bal\bin\Debug\Dal.pdb
+D:\TheSocietyNavigator\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+D:\TheSocietyNavigator\Bal\obj\Debug\Bal.dll
+D:\TheSocietyNavigator\Bal\obj\Debug\Bal.pdb
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\Bal.dll
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\Bal.pdb
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\BouncyCastle.Crypto.dll
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\Dal.dll
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\itextsharp.dll
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\itextsharp.xmlworker.dll
+D:\20062025\TheSocietyNavigator\Bal\bin\Debug\Dal.pdb
+D:\20062025\TheSocietyNavigator\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+D:\20062025\TheSocietyNavigator\Bal\obj\Debug\Bal.dll
+D:\20062025\TheSocietyNavigator\Bal\obj\Debug\Bal.pdb
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\bin\Debug\Bal.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\bin\Debug\Bal.pdb
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\bin\Debug\BouncyCastle.Crypto.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\bin\Debug\Dal.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\bin\Debug\Dal.pdb
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\obj\Debug\Bal.dll
+D:\20062025\ErrorLog Adding\TheSocietyNavigator\Bal\obj\Debug\Bal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Bal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Bal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Dal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Newtonsoft.Json.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Dal.pdb
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\bin\Debug\Newtonsoft.Json.xml
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\obj\Debug\Bal.dll
+C:\Users\user\Desktop\TheSocietyNavigator\TheSocietyNavigator\Bal\obj\Debug\Bal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Bal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Bal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Dal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Dal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\Bal.csprojResolveAssemblyReference.cache
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\Bal.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\obj\Debug\Bal.pdb
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\BouncyCastle.Crypto.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Newtonsoft.Json.dll
+C:\Users\admin\Documents\Visual Studio 2010\Projects\TBSEnergyMeter\Bal\bin\Debug\Newtonsoft.Json.xml
