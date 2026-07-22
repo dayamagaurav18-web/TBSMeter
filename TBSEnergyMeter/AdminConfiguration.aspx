@@ -19,6 +19,17 @@
               <div class="settings-title">Thresholds</div>
               <div class="settings-row"><div><div class="settings-label">Contract Demand</div><div class="settings-desc">Maximum allowed demand (kW)</div></div><input type="number" value="3500" class="ds-input" style="width:110px;"></div>
               <div class="settings-row"><div><div class="settings-label">Alert Threshold</div><div class="settings-desc">Percentage of contract demand</div></div><input type="number" value="90" class="ds-input" style="width:110px;"></div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Target</div>
+                  <div class="settings-desc">Monthly energy consumption target used on the Target vs Actual chart (kWh)</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <asp:TextBox ID="txtMonthlyTarget" runat="server" CssClass="ds-input" Style="width: 110px;" />
+                  <asp:Button ID="btnSaveTarget" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnSaveTarget_Click" />
+                </div>
+              </div>
+              <asp:Label ID="lblTargetMessage" runat="server" Visible="false" Style="display: block; margin-top: 6px; font-size: 12px;" />
             </div>
             <div class="settings-section">
               <div class="settings-title">Data Source</div>

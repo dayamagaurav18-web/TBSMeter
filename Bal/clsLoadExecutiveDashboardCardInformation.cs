@@ -118,11 +118,16 @@ namespace Bal
                 using (SqlCommand cmd = new SqlCommand("sp_GetExecutiveDashboardCardInformation"))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@PlantID", PlantID);
-                    cmd.Parameters.AddWithValue("@EngeryType", EngeryType);
-                    cmd.Parameters.AddWithValue("@ReportFilterDate", ReportFilterDate);
+                    cmd.Parameters.Add("@PlantID", SqlDbType.Int).Value = PlantID;
+                    cmd.Parameters.Add("@EngeryType", SqlDbType.NVarChar, 50).Value = (object)EngeryType ?? DBNull.Value;
+
+                    DateTime reportFilterDate;
+                    cmd.Parameters.Add("@ReportFilterDate", SqlDbType.Date).Value =
+                        DateTime.TryParse(ReportFilterDate, out reportFilterDate)
+                            ? (object)reportFilterDate.Date
+                            : DBNull.Value;
                     
-                    using (SqlDataReader reader = clsDAL.GetDataReader(cmd))
+                    using (SqlDataReader reader = clsDAL.GetDataReader(cmd, false))
                     {
                         while (reader.Read())
                         {

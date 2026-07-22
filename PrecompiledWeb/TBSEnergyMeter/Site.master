@@ -1,0 +1,704 @@
+﻿<%@ master language="C#" autoeventwireup="true" inherits="SiteMaster, App_Web_ehm14qpx" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head id="Head1" runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Monitoring System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="Styles/css2.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="Styles/chart.umd.min.js" type="text/javascript"></script>
+    <link href="Styles/EnergyMeterDashboard.css" rel="stylesheet" type="text/css" />
+    <script src="assets/js/sweetalert2@11.js" type="text/javascript"></script>
+    <style type="text/css">
+        
+        .user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.user-avatar,
+.menu-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1e4fa3;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.user-menu {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 280px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.user-menu.show {
+    display: block;
+}
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f8f9fb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.menu-name {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.menu-email {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+.user-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    color: #374151;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.user-menu a:hover {
+    background: #f3f4f6;
+}
+
+.menu-footer {
+    padding: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.logout-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ef4444 !important;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #fef2f2 !important;
+}
+        
+        
+        
+        
+.chart-container .apexcharts-xaxis-label text,
+.chart-container .apexcharts-yaxis-label text {
+    fill: #012778 !important;
+}
+
+/* Or target the SVG directly */
+svg .apexcharts-xaxis-label tspan,
+svg .apexcharts-yaxis-label tspan {
+    fill: #012778 !important;
+}
+       
+       
+       
+        .kpi-mini.blue
+        {
+            background: #eff6ff;
+        }
+        
+        .kpi-mini.green
+        {
+            background: #ecfdf5;
+        }
+        
+        .kpi-mini.red
+        {
+            background: #fef2f2;
+        }
+        
+        .kpi-mini-icon.blue
+        {
+            background: #2563eb;
+            color: #fff;
+        }
+        
+        .kpi-mini-icon.green
+        {
+            background: #10b981;
+            color: #fff;
+        }
+        
+        .kpi-mini-icon.red
+        {
+            background: #ef4444;
+            color: #fff;
+        }
+        
+        .app-footer
+        {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+            z-index: 999;
+        }
+        
+        /* Optional: avoid content hiding behind footer */
+        body
+        {
+            padding-bottom: 60px;
+        }
+    </style>
+    <style>
+        /* =========================================================
+   SWEET ALERT PROFESSIONAL DESIGN
+=========================================================*/
+        
+        .logout-popup
+        {
+            border-radius: 24px !important;
+            padding: 25px !important;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.18) !important;
+            font-family: 'Outfit' , sans-serif !important;
+        }
+        
+        .logout-title
+        {
+            font-size: 28px !important;
+            font-weight: 700 !important;
+            color: #022b4f !important;
+            letter-spacing: 0.3px;
+        }
+        
+        /* CONFIRM BUTTON */
+        .logout-confirm-btn
+        {
+            background: linear-gradient(135deg, #022b4f 0%, #02457A 100%) !important;
+            border: none !important;
+            border-radius: 12px !important;
+            padding: 12px 26px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 10px 25px rgba(2,43,79,0.25) !important;
+            transition: 0.3s ease !important;
+        }
+        
+        .logout-confirm-btn:hover
+        {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 15px 30px rgba(2,43,79,0.35) !important;
+        }
+        
+        /* CANCEL BUTTON */
+        .logout-cancel-btn
+        {
+            border-radius: 12px !important;
+            padding: 12px 24px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            background: #e2e8f0 !important;
+            color: #334155 !important;
+            transition: 0.3s ease !important;
+        }
+        
+        .logout-cancel-btn:hover
+        {
+            background: #cbd5e1 !important;
+        }
+        
+        .plant-selector
+        {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid #dbe3ef;
+            border-radius: 14px;
+            padding: 8px 14px;
+            min-width: 260px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+            transition: all 0.3s ease;
+            font-weight: normal !important;
+        }
+        
+        .plant-selector:hover
+        {
+            border-color: #1d4ed8;
+            box-shadow: 0 6px 18px rgba(29,78,216,0.12);
+        }
+        
+        .plant-icon
+        {
+            color: #1d4ed8;
+            font-size: 15px;
+        }
+        
+        .plant-dropdown
+        {
+            border: none !important;
+            outline: none !important;
+            background: transparent !important;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 20px;
+        }
+        
+        .plant-dropdown:focus
+        {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+        
+        .dropdown-icon
+        {
+            position: absolute;
+            right: 14px;
+            color: #64748b;
+            font-size: 11px;
+            pointer-events: none;
+        }
+        
+        .date-filter-box
+        {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .date-filter-box label
+        {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+        
+        .date-control
+        {
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #0f172a;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .date-control:focus
+        {
+            border-color: #0f172a;
+            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+        }
+        
+        .shift-status-box
+        {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 12px;
+            min-width: 180px;
+            height: 35px;
+        }
+        
+        .shift-status-box i
+        {
+            font-size: 18px;
+            color: #097e34;
+        }
+        
+        .shift-details
+        {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .shift-label
+        {
+            font-size: 11px;
+            color: #097e34;
+        }
+        
+        .shift-name
+        {
+            font-size: 14px;
+            font-weight: normal;
+            color: #097e34;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <script src="assets/DataTables/jQuery-3.7.0/jquery-3.7.0.js" type="text/javascript"></script>
+    <link href="assets/DataTables/datatables.css" rel="stylesheet" type="text/css" />
+    <script src="assets/DataTables/datatables.js" type="text/javascript"></script>
+    <script src="assets/DataTables/datatables.min.js" type="text/javascript"></script>
+    <link href="assets/DataTables/datatables.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/DataTables/css/jquery.dataTables.css" rel="stylesheet" type="text/css" />
+    <!-- Template Main CSS File -->
+    <script src="assets/scripts.bundle.js" type="text/javascript"></script>
+</head>
+<body>
+    <form id="frmMainForm" runat="server" autocomplete="off">
+    <asp:ScriptManager ID="ScriptManager2" runat="server" EnablePageMethods="true" />
+    <div class="app-container">
+        <!-- PART 1: SIDEBAR (NAVIGATION) class="logo-icon" -->
+        <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div style="padding-top: 10px;"><img src="EMSImages/EMSLoGO.PNG" style="
+    width: 45px;
+    height: 45px;
+" /></div>
+        <div>
+          <div class="logo-text">Energy Monitoring System</div>
+          <div class="logo-subtitle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data source status pill -->
+   <%-- <div class="datasource-pill" id="dsPill" onclick="openDsModal()" style="cursor:pointer;">
+      <div class="ds-dot" id="dsPillDot"></div>
+      <span id="dsPillLabel" style="flex:1;">Demo Data</span>
+      <i class="fas fa-cog" style="color:var(--text-secondary);font-size:10px;"></i>
+    </div>--%>
+
+ <!-- sidebar Menu Display Start -->
+
+<nav class="sidebar-nav">
+    <asp:Literal ID="ltrDynamicMenu" runat="server"></asp:Literal>
+</nav>
+
+ <!-- sidebar Menu Display End -->
+
+  </aside>
+        <!-- PART 2: MAIN CONTENT AREA -->
+        <main class="main-content">
+               <header class="header">
+
+    <!-- =========================
+         HEADER LEFT
+    ========================== -->
+    <div class="header-left">
+
+        <!-- MOBILE MENU -->
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <!-- PLANT SELECTOR -->
+        <div class="plant-selector">
+          <i class="fas fa-location"></i>
+          <span id="selectedPlant">54/1, Budihal, Karnataka 562123</span>
+        </div>
+
+        <!-- SEARCH -->
+       
+
+        <!-- RUNNING SHIFT -->
+        <div class="shift-status-box">
+
+            <i class="fas fa-business-time"></i>
+
+            <div class="shift-details">
+                <div class="shift-name" id="shiftName">
+                    Morning Shift
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         HEADER RIGHT
+    ========================== -->
+    <div class="header-right">
+
+     <div class="search-box">
+
+            <i class="fas fa-search"></i>
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search machines, reports, insights..." />
+
+        </div>
+
+
+
+        <!-- DATE FILTER -->
+        <div class="date-filter-box">
+
+          <%--<asp:TextBox ID="reportDate"
+            runat="server"
+            CssClass="date-control"
+            TextMode="Date">
+</asp:TextBox>--%>
+
+        </div>
+
+        <!-- DATABASE -->
+        <div class="header-btn"
+             title="Configure Data Source"
+             onclick="openDsModal()" style="display:none">
+
+            <i class="fas fa-database"></i>
+
+        </div>
+
+        <!-- EXPORT -->
+        <div class="header-btn"
+             title="Export"  style="display:none">
+
+            <i class="fas fa-download"></i>
+
+        </div>
+
+        <!-- ALERT -->
+        <div class="header-btn"
+             title="Alerts"
+             onclick="window.location.href='AlertsAndEventsDashboard.aspx';">
+
+            <i class="fas fa-bell"></i>
+
+            <span class="badge" id="alertBadge">
+                5
+            </span>
+
+        </div>
+
+        <!-- USER PROFILE -->
+        <div class="user-profile" onclick="toggleUserMenu(event)">
+
+    <div class="user-avatar">
+        <%= 
+            Session["UserName"] != null
+            ? string.Concat(
+                Session["UserName"]
+                .ToString()
+                .Split(' ')
+                .Select(x => x.Substring(0,1))
+              ).ToUpper()
+            : ""
+        %>
+    </div>
+
+    <div class="user-info">
+        <div class="user-name">
+            <%= Session["UserName"] %>
+        </div>
+
+        <div class="user-role">
+            <%= Session["UserTypeName"] %>
+        </div>
+    </div>
+
+    <!-- Dropdown -->
+    <div id="userMenu" class="user-menu">
+
+        <div class="menu-header">
+            <div class="menu-avatar">
+                <%= 
+                    Session["UserName"] != null
+                    ? string.Concat(
+                        Session["UserName"]
+                        .ToString()
+                        .Split(' ')
+                        .Select(x => x.Substring(0,1))
+                      ).ToUpper()
+                    : ""
+                %>
+            </div>
+
+            <div>
+                <div class="menu-name"><%= Session["UserName"] %></div>
+                <div class="menu-email">&nbsp;</div>
+            </div>
+        </div>
+
+        <a href="#">
+            <i class="fas fa-user"></i> My Profile
+        </a>
+
+        <div class="menu-footer">
+            <a href="Login.aspx" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+        
+
+    </div>
+
+</header>
+ <%-- Load Plant Live Energy Metrics Start--%>
+
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+ <%-- Load Plant Live Energy Metrics End--%>
+
+
+
+
+
+    <asp:UpdatePanel ID="UpdatePanelMain" runat="server">
+        <ContentTemplate>
+          <div class="content-body">
+  <asp:ContentPlaceHolder ID="MainContent" runat="server"/>
+</div>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+   
+    <asp:ContentPlaceHolder ID="MainContaintEndassett" runat="server" />
+    </form>
+    <footer id="footer" class="footer" style="padding: 0; font-size: 11px; transition: all 0.3s;
+        border-top: 1px solid #cddfff; position: fixed; bottom: 0; left: 0; width: 100%;
+        background-color: #f8f9fa; margin-top: auto; margin-bottom: 0; text-align: center;">
+    <div class="row BorderButtomRemove" style="padding: 10px 42px; display: flex; align-items: center;">
+        <div class="col-sm-12 text-start" style="font-size: 11px; color: #012970;padding-left: 234px;">
+           © 2026 Energy Monitoring System | Designed By Vayorha Automations LLP
+        </div>
+    </div>
+
+    <script type="text/javascript">
+
+  // User Logout Alert Start 
+function confirmLogout() {
+    Swal.fire({
+        title: 'Confirm Secure Logout',
+        html:
+            '<div style="font-size:15px; line-height:1.8; color:#5b6472;">' +
+            'You are about to securely sign out from the <b>Energy Monitoring System</b> platform.' +
+            '<br/><br/>' +
+            'For your protection, all active monitoring sessions and authenticated access will be terminated.' +
+            '<br/><br/>' +
+            'You will be redirected to the secure login portal.' +
+            '</div>',
+        icon: 'warning',
+        background: '#ffffff',
+        color: '#1e293b',
+        showCancelButton: true,
+        confirmButtonColor: '#022b4f',
+        cancelButtonColor: '#94a3b8',
+        confirmButtonText: 'Secure Logout',
+        cancelButtonText: 'Stay Logged In',
+        reverseButtons: false,
+        allowOutsideClick: false,
+        allowEscapeKey: true,
+        customClass: {
+            popup: 'logout-popup',
+            title: 'logout-title',
+            confirmButton: 'logout-confirm-btn',
+            cancelButton: 'logout-cancel-btn'
+        },
+        showClass: {
+            popup: 'animate__animated animate__fadeInDown animate__faster'
+        },
+        hideClass: {
+            popup: 'animate__animated animate__fadeOutUp animate__faster'
+        }
+
+    }).then((result) => {
+        if (result.isConfirmed) {
+
+            Swal.fire({
+                title: 'Logout Successful',
+                text: 'Redirecting to the secure login portal...',
+                icon: 'success',
+                timer: 1500,
+                showConfirmButton: false,
+                background: '#ffffff',
+                color: '#1e293b'
+            });
+
+            setTimeout(function () {
+                window.location.href = 'Login.aspx';
+            }, 1500);
+        }
+    });
+}
+  // User Logout Alert End
+
+  $(document).ready(function () {
+    var today = new Date().toISOString().split('T')[0];
+    $("#reportDate").val(today);
+});
+
+
+
+   function toggleUserMenu(event) {
+    event.stopPropagation();
+    document.getElementById("userMenu").classList.toggle("show");
+}
+
+document.addEventListener("click", function () {
+    document.getElementById("userMenu").classList.remove("show");
+});
+    </script>
+
+    <script src="assets/vendor/apexcharts/apexcharts.min.js" type="text/javascript"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+    <script src="assets/vendor/chart.js/chart.umd.js" type="text/javascript"></script>
+    <script src="assets/vendor/echarts/echarts.min.js" type="text/javascript"></script>
+    <script src="assets/vendor/quill/quill.min.js" type="text/javascript"></script>
+    <script src="assets/vendor/tinymce/tinymce.min.js" type="text/javascript"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/sweetalert2@11.js" type="text/javascript"></script>
+
+<script type="text/javascript" src="Styles/chart.js"></script>
+<link rel="stylesheet" href="assets/DataTableExcel/buttons.dataTables.min.css">
+<script src="assets/DataTableExcel/dataTables.buttons.min.js"></script>
+<script src="assets/DataTableExcel/jszip.min.js"></script>
+<script src="assets/DataTableExcel/buttons.html5.min.js"></script>
+<script src="assets/DataTableExcel/buttons.print.min.js"></script>
+
+    <%-- Load Plant Live Energy Metrics Start--%>
+    <script type="text/javascript" src="assets/js/PlantLiveEnergyMetrics_init.js"></script>
+     
+         <%-- Load Plant Live Energy Metrics End--%>
+
+    </footer>
+</body>
+</html>

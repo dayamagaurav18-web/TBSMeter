@@ -80,13 +80,27 @@ namespace Bal
             lstExecutiveDashboardTargetVsActual = new System.Collections.Generic.List<clsExecutiveDashboardTargetVsActual>();
             try
             {
+                DateTime fromDate;
+                DateTime toDate;
+
+                bool hasFromDate = DateTime.TryParseExact(FromDate, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out fromDate);
+                bool hasToDate = DateTime.TryParseExact(ToDate, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out toDate);
+
+                if (hasFromDate && hasToDate && fromDate > toDate)
+                {
+                    return;
+                }
+
                 using (SqlCommand cmd = new SqlCommand("sp_GetTargetVsActualInformation"))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@FromDate", FromDate);
-                    cmd.Parameters.AddWithValue("@ToDate", ToDate);
+                    cmd.Parameters.Add("@FromDate", SqlDbType.Date).Value = hasFromDate ? (object)fromDate.Date : DBNull.Value;
+                    cmd.Parameters.Add("@ToDate", SqlDbType.Date).Value = hasToDate ? (object)toDate.Date : DBNull.Value;
+                    cmd.Parameters.Add("@PlantID", SqlDbType.Int).Value = 1;
 
-                    using (SqlDataReader reader = clsDAL.GetDataReader(cmd))
+                    using (SqlDataReader reader = clsDAL.GetDataReader(cmd, false))
                     {
                         while (reader.Read())
                         {

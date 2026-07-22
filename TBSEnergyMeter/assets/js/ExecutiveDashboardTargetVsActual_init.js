@@ -118,7 +118,7 @@
                             label: function (context) {
                                 return context.dataset.label +
                                     " : " +
-                                    formatNumber(context.raw);
+                                    formatNumber(context.raw) + " kWh";
                             }
                         }
                     }
@@ -141,7 +141,7 @@
                         ticks: {
                             color: '#012778',
                             callback: function (value) {
-                                return formatNumber(value);
+                                return formatNumber(value) + ' kWh';
                             }
                         }
                     }

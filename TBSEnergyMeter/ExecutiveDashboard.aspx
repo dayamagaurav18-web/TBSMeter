@@ -630,12 +630,14 @@
                         <div>
                             <div class="card-title">
                                 Consumption Of Systems</div>
-                            <div class="card-subtitle">
-                                Today's consumption</div>
+                            <div class="card-subtitle" id="deptChartSubtitle">
+                                Consumption for the selected date range</div>
                         </div>
                     </div>
                     <div class="chart-container">
                         <canvas id="deptChart"></canvas>
+                        <div id="deptChartEmpty" class="chart-empty-state" style="display: none;">
+                            No consumption data available for the selected date range.</div>
                     </div>
                 </div>
                 <div class="card span-2">

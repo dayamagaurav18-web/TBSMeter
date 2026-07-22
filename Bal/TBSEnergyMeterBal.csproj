@@ -52,6 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsEnergyFormulaManage.cs" />
+    <Compile Include="clsEnergyTargetSetting.cs" />
     <Compile Include="clsExecutiveDashboard.cs" />
     <Compile Include="clsExecutiveDashboardConsumptionOfSystems.cs" />
     <Compile Include="clsExecutiveDashboardDemandProfile.cs" />

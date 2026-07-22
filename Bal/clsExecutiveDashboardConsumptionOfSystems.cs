@@ -71,7 +71,48 @@ namespace Bal
         public List<clsExecutiveDashboardConsumptionOfSystems> lstExecutiveDashboardConsumptionOfSystems = new List<clsExecutiveDashboardConsumptionOfSystems>();
         public clsExecutiveDashboardConsumptionOfSystemsCollection(string FromDate, string ToDate)
         {
-          
+            lstExecutiveDashboardConsumptionOfSystems = new List<clsExecutiveDashboardConsumptionOfSystems>();
+            try
+            {
+                DateTime fromDate;
+                DateTime toDate;
+
+                if (!DateTime.TryParseExact(FromDate, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out fromDate) ||
+                    !DateTime.TryParseExact(ToDate, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out toDate) ||
+                    fromDate > toDate)
+                {
+                    return;
+                }
+
+                using (SqlCommand cmd = new SqlCommand("sp_GetExecutiveDashboardConsumptionOfSystems"))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Add("@FromDate", SqlDbType.Date).Value = fromDate.Date;
+                    cmd.Parameters.Add("@ToDate", SqlDbType.Date).Value = toDate.Date;
+
+                    using (SqlDataReader reader = clsDAL.GetDataReader(cmd, false))
+                    {
+                        while (reader.Read())
+                        {
+                            lstExecutiveDashboardConsumptionOfSystems.Add(
+                                new clsExecutiveDashboardConsumptionOfSystems(reader));
+                        }
+                    }
+                }
+            }
+            catch (clsException objEx)
+            {
+                objEx.ErrorPath += "\\" + MethodBase.GetCurrentMethod().DeclaringType.Name + "." + MethodBase.GetCurrentMethod().Name + "()";
+                throw objEx;
+            }
+            catch (Exception ex)
+            {
+                clsException objEx = new clsException(ex, TypeOfError.ApplicationError);
+                objEx.ErrorPath += "\\" + MethodBase.GetCurrentMethod().DeclaringType.Name + "." + MethodBase.GetCurrentMethod().Name + "()";
+                throw objEx;
+            }
         }
     }
 

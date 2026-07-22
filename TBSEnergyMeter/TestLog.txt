@@ -1,1 +1,1 @@
-The target principal name is incorrect.  Cannot generate SSPI context.
+Transaction (Process ID 62) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.

@@ -48,11 +48,14 @@ namespace Dal
         /// <summary>
         /// Returns SqlDataReader (much faster, forward-only stream).
         /// </summary>
-        public static SqlDataReader GetDataReader(SqlCommand cmd)
+        public static SqlDataReader GetDataReader(SqlCommand cmd, bool writeActionLog = true)
         {
             SqlConnection sqlConnection = new SqlConnection(connection);
             cmd.Connection = sqlConnection;
-            clsActionLog.WriteActionLog(cmd); // Optional logging
+            if (writeActionLog)
+            {
+                clsActionLog.WriteActionLog(cmd);
+            }
 
             try
             {
