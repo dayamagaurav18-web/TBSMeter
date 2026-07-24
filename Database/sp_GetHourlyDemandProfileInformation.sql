@@ -83,6 +83,11 @@ BEGIN
     LEFT JOIN HourlyPeakDemand ComparisonDemand
         ON ComparisonDemand.ReadingDate = @ComparisonDate
        AND ComparisonDemand.HourNumber = H.HourNumber
-    ORDER BY H.HourNumber;
+    ORDER BY H.HourNumber
+    -- RECOMPILE: no #temp table here to force fresh cardinality estimates per
+    -- call, so a plan cached for one date range's selectivity can be badly
+    -- wrong for another (measured elsewhere in this app: a stale plan took
+    -- seconds vs milliseconds for the same query freshly compiled).
+    OPTION (RECOMPILE);
 END
 GO

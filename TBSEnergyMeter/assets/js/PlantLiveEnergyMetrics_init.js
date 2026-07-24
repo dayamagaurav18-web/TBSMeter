@@ -1,5 +1,10 @@
 ﻿var PlantLiveEnergyMetrics = (function () {
 
+    // Tracks the in-flight request so a fast run of date changes aborts the
+    // stale one instead of leaving it to complete later and stomp a newer
+    // response (and instead of leaving it running server-side for nothing).
+    var pendingRequest = null;
+
     function getMetricValue(value) {
         var numberValue = Number(value);
         return isFinite(numberValue) ? numberValue : 0;
@@ -19,7 +24,11 @@
             'justify-content': 'space-between'
         });
 
-        $.ajax({
+        if (pendingRequest) {
+            pendingRequest.abort();
+        }
+
+        var thisRequest = $.ajax({
             type: "POST",
             url: "TBSEnergyMeterDashboard.asmx/PlantLiveEnergyMetrics",
             data: JSON.stringify({
@@ -215,9 +224,20 @@
     container.html(html);
 },
             error: function (xhr, status, error) {
+                if (status === "abort") {
+                    return;
+                }
                 console.error("XHR:", xhr, "Status:", status, "Error:", error);
+            },
+
+            complete: function () {
+                if (pendingRequest === thisRequest) {
+                    pendingRequest = null;
+                }
             }
         });
+
+        pendingRequest = thisRequest;
     };
 
     return {

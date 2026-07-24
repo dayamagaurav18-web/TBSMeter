@@ -1,4 +1,4 @@
-﻿<%@ page title="Real-Time Monitoring" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="RealTimeMonitoring, App_Web_4pcudxez" %>
+﻿<%@ page title="Real-Time Monitoring" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="RealTimeMonitoring, App_Web_mq3q505f" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="assets/js/all.min.css" rel="stylesheet" type="text/css" />

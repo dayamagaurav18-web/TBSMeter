@@ -15,8 +15,9 @@ namespace Bal
     public class clsPeakDemandInformation
     {
         public string PeakDemandKW { get; set; }
+        public string PeakDemandTime { get; set; }
         public string PowerFactor { get; set; }
-       
+
 
 
 
@@ -31,6 +32,7 @@ namespace Bal
             try
             {
                 PeakDemandKW = "";
+                PeakDemandTime = "";
                 PowerFactor = "";
 
 
@@ -54,8 +56,9 @@ namespace Bal
             try
             {
                 PeakDemandKW = SqlDataReaderHelper.GetString(reader, "PeakDemandKW");
+                PeakDemandTime = SqlDataReaderHelper.GetString(reader, "PeakDemandTime");
                 PowerFactor = SqlDataReaderHelper.GetString(reader, "PowerFactor");
-               
+
             }
             catch (clsException objEx)
             {

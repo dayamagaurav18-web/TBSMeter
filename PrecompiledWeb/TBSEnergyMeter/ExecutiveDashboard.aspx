@@ -1,4 +1,4 @@
-﻿<%@ page title="" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="ExecutiveDashboard, App_Web_4pcudxez" %>
+﻿<%@ page title="" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="ExecutiveDashboard, App_Web_mq3q505f" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="Server">
     <style type="text/css">
@@ -657,12 +657,12 @@
                     <div class="card-header">
                         <div class="card-title">
                             Peak Demand</div>
-                        <div class="card-subtitle">
-                        </div>
+                        <div class="card-subtitle" id="peakDemandSubtitle">
+                            Peak load for the selected date range</div>
                     </div>
                     <div id="peakDemandGauge" style="width: 100%; text-align: center;">
                     </div>
-                    <div class="gauge-label">
+                    <div class="gauge-label" id="peakDemandGaugeLabel">
                     </div>
                 </div>
                 <!-- Power Factor -->
@@ -670,13 +670,12 @@
                     <div class="card-header">
                         <div class="card-title">
                             Power Factor</div>
-                        <div class="card-subtitle">
-                        </div>
+                        <div class="card-subtitle" id="powerFactorSubtitle">
+                            Average power factor for the selected date range</div>
                     </div>
                     <div id="powerFactorGauge" style="width: 100%; text-align: center;">
                     </div>
-                    <div class="gauge-label">
-                        Excellent Power Factor
+                    <div class="gauge-label" id="powerFactorGaugeLabel">
                     </div>
                 </div>
                 <!-- Machine Table -->
@@ -745,10 +744,8 @@
     </div>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContaintEndassett" runat="server">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://code.highcharts.com/highcharts-more.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <%--<script src="assets/js/ExecutiveDashboard_init.js" type="text/javascript"></script>--%>
 
     <script src="assets/js/LoadExecutiveDashboardCardInformation_init.js" type="text/javascript"></script>
@@ -780,6 +777,15 @@
 
             return false;
         }
+
+        // Disable the Search button while any dashboard widget request is in flight,
+        // so a fast double-click can't fire a second overlapping burst of AJAX calls.
+        $(document).ajaxStart(function () {
+            $('#btnViewDashboard').prop('disabled', true);
+        });
+        $(document).ajaxStop(function () {
+            $('#btnViewDashboard').prop('disabled', false);
+        });
 
         $(document).on('change', '#ddlDateFilterMode', function () {
             var days = Number($(this).val());

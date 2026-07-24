@@ -2,5 +2,3 @@ C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\bin\Release\Dal.dll
 C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\bin\Release\Dal.pdb
 C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\obj\Release\Dal.dll
 C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\obj\Release\Dal.pdb
-C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\obj\Release\TBSEnergyMeterDal.csproj.AssemblyReference.cache
-C:\Debug 17-06-2026 EMS\TBSEnergyMeter\Dal\obj\Release\TBSEnergyMeterDal.csproj.CoreCompileInputs.cache

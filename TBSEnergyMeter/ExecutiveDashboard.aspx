@@ -658,12 +658,14 @@
                     <div class="card-header">
                         <div class="card-title">
                             Peak Demand</div>
-                        <div class="card-subtitle">
-                        </div>
+                        <div class="card-subtitle" id="peakDemandSubtitle">
+                            Peak load for the selected date range</div>
                     </div>
                     <div id="peakDemandGauge" style="width: 100%; text-align: center;">
                     </div>
-                    <div class="gauge-label">
+                    <div class="gauge-label" id="peakDemandGaugeLabel">
+                    </div>
+                    <div class="card-subtitle" id="peakDemandTimeLabel" style="text-align: center;">
                     </div>
                 </div>
                 <!-- Power Factor -->
@@ -671,13 +673,12 @@
                     <div class="card-header">
                         <div class="card-title">
                             Power Factor</div>
-                        <div class="card-subtitle">
-                        </div>
+                        <div class="card-subtitle" id="powerFactorSubtitle">
+                            Average power factor for the selected date range</div>
                     </div>
                     <div id="powerFactorGauge" style="width: 100%; text-align: center;">
                     </div>
-                    <div class="gauge-label">
-                        Excellent Power Factor
+                    <div class="gauge-label" id="powerFactorGaugeLabel">
                     </div>
                 </div>
                 <!-- Machine Table -->
@@ -690,6 +691,7 @@
                                 Live monitoring of critical equipment</div>
                         </div>
                         <div class="card-actions">
+                            <input type="date" id="txtAssetPerformanceDate" class="date-control" style="height: 36px;" />
                         </div>
                     </div>
                     <div>
@@ -703,7 +705,7 @@
                                         Machine
                                     </th>
                                     <th>
-                                        System
+                                        Department
                                     </th>
                                     <th>
                                         Live kW
@@ -712,7 +714,7 @@
                                         Power Factor
                                     </th>
                                     <th>
-                                        Energy
+                                        Today Energy
                                     </th>
                                     <th>
                                         Utilization
@@ -746,10 +748,8 @@
     </div>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContaintEndassett" runat="server">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://code.highcharts.com/highcharts.js"></script>
     <script src="https://code.highcharts.com/highcharts-more.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <%--<script src="assets/js/ExecutiveDashboard_init.js" type="text/javascript"></script>--%>
 
     <script src="assets/js/LoadExecutiveDashboardCardInformation_init.js" type="text/javascript"></script>
@@ -759,6 +759,7 @@
     <script src="assets/js/ExecutiveDashboardTargetVsActual_init.js" type="text/javascript"></script>
     <script src="assets/js/ExecutiveDashboardPeakDemandAndPowerFactorInformation_init.js" type="text/javascript"></script>
     <script src="assets/js/PlantLiveEnergyMetrics_init.js" type="text/javascript"></script>
+    <script src="assets/js/AssetPerformance_init.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         function refreshExecutiveDashboard() {
@@ -782,6 +783,15 @@
             return false;
         }
 
+        // Disable the Search button while any dashboard widget request is in flight,
+        // so a fast double-click can't fire a second overlapping burst of AJAX calls.
+        $(document).ajaxStart(function () {
+            $('#btnViewDashboard').prop('disabled', true);
+        });
+        $(document).ajaxStop(function () {
+            $('#btnViewDashboard').prop('disabled', false);
+        });
+
         $(document).on('change', '#ddlDateFilterMode', function () {
             var days = Number($(this).val());
             var toDate = new Date();
@@ -790,9 +800,14 @@
             fromDate.setDate(fromDate.getDate() - (days - 1));
             $('#txtFromDate').val(formatDashboardDate(fromDate));
             $('#txtToDate').val(formatDashboardDate(toDate));
-            refreshExecutiveDashboard();
         });
 
+        // Debounced so scrubbing through the date picker (arrow keys / spinner
+        // clicks fire 'change' repeatedly) only triggers ONE pair of AJAX calls
+        // after the user actually settles on a date, instead of one heavy
+        // sp_GetExecutiveDashboardCardInformation + PlantLiveEnergyMetrics call
+        // per intermediate value.
+        var filterDateDebounceTimer = null;
         $(document).on('change', '#txtFilterData', function () {
             var reportFilterDate = $(this).val();
             var energyType = $('.toggle-option.active').data('mode') || 'energy';
@@ -801,8 +816,35 @@
                 return;
             }
 
-            LoadExecutiveDashboardCardInformation.init(1, energyType, reportFilterDate);
-            PlantLiveEnergyMetrics.init(1, energyType, reportFilterDate);
+            clearTimeout(filterDateDebounceTimer);
+            filterDateDebounceTimer = setTimeout(function () {
+                LoadExecutiveDashboardCardInformation.init(1, energyType, reportFilterDate);
+                PlantLiveEnergyMetrics.init(1, energyType, reportFilterDate);
+            }, 400);
+        });
+
+        // Asset Performance has its own date picker, independent of the other
+        // dashboard filters. Debounced the same way as #txtFilterData so
+        // scrubbing through dates doesn't fire sp_GetAssetPerformance on every
+        // intermediate value.
+        var assetPerformanceDebounceTimer = null;
+        $(document).on('change', '#txtAssetPerformanceDate', function () {
+            var selectedDate = $(this).val();
+
+            if (!selectedDate) {
+                return;
+            }
+
+            clearTimeout(assetPerformanceDebounceTimer);
+            assetPerformanceDebounceTimer = setTimeout(function () {
+                AssetPerformance.init(selectedDate);
+            }, 400);
+        });
+
+        $(function () {
+            var today = formatDashboardDate(new Date());
+            $('#txtAssetPerformanceDate').val(today);
+            AssetPerformance.init(today);
         });
 
         function formatDashboardDate(date) {

@@ -1,8 +1,17 @@
 ﻿var LoadExecutiveDashboardCardInformation = (function () {
 
+    // Tracks the in-flight request so a fast run of date changes aborts the
+    // stale one instead of leaving it to complete later and stomp a newer
+    // response (and instead of leaving it running server-side for nothing).
+    var pendingRequest = null;
+
     var loadDashboard = function (PlantID, EnergyType, ReportFilterDate) {
 
-        $.ajax({
+        if (pendingRequest) {
+            pendingRequest.abort();
+        }
+
+        var thisRequest = $.ajax({
             type: "POST",
             url: "TBSEnergyMeterDashboard.asmx/LoadExecutiveDashboardCardInformation",
             data: JSON.stringify({
@@ -25,10 +34,21 @@
                 bindExecutiveSummary(data, EnergyType);
             },
 
-            error: function (xhr) {
+            error: function (xhr, status) {
+                if (status === "abort") {
+                    return;
+                }
                 console.log(xhr.responseText);
+            },
+
+            complete: function () {
+                if (pendingRequest === thisRequest) {
+                    pendingRequest = null;
+                }
             }
         });
+
+        pendingRequest = thisRequest;
     };
 
     // =========================

@@ -92,6 +92,7 @@ namespace Bal
                 using (SqlCommand cmd = new SqlCommand("sp_GetMonthlyConsumptionTrend"))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 120;
                     cmd.Parameters.Add("@FromDate", SqlDbType.Date).Value = fromDate.Date;
                     cmd.Parameters.Add("@ToDate", SqlDbType.Date).Value = toDate.Date;
                     cmd.Parameters.Add("@Mode", SqlDbType.NVarChar, 10).Value =

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlcmd -S TBS-GAURAV -E -Q \"SET NOCOUNT ON; DECLARE @t TABLE\\(MonthName NVARCHAR\\(20\\), ActualValue DECIMAL\\(18,2\\), TargetValue DECIMAL\\(18,2\\)\\); INSERT INTO @t EXEC sp_GetTargetVsActualInformation @FromDate='2026-07-15', @ToDate='2026-07-21', @PlantID=1; SELECT COUNT\\(*\\) AS MonthCount FROM @t; SELECT * FROM @t ORDER BY MonthName;\" -d TBSEnergyMeterNew -b -W)"
+    ]
+  }
+}

@@ -221,6 +221,15 @@ public class TBSEnergyMeterDashboard : WebService
     }
 
 
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public List<clsAssetPerformance> AssetPerformance(string SelectedDate)
+    {
+        clsAssetPerformanceCollection obj = new clsAssetPerformanceCollection(1, SelectedDate);
+        return obj.lstAssetPerformance;
+    }
+
+
     
 
     

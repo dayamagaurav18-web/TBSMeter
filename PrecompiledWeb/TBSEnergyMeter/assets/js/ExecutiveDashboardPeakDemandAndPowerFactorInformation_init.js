@@ -28,30 +28,21 @@
                     data = JSON.parse(data);
                 }
 
-                console.log("PeakDemand Response :", data);
+                var item = $.isArray(data) ? data[0] : data;
 
-                if ($.isArray(data) && data.length > 0) {
-
-                    dashboardData.PeakDemand = Number(
-                        data[0].PeakDemandKW ||
-                        data[0].PeakDemand ||
-                        0
-                    );
+                if (!item) {
+                    showGaugeEmptyState("peakDemandGauge", "peakDemandGaugeLabel", "No peak demand data available for the selected date range.");
+                    return;
                 }
-                else {
 
-                    dashboardData.PeakDemand = Number(
-                        data.PeakDemandKW ||
-                        data.PeakDemand ||
-                        0
-                    );
-                }
+                dashboardData.PeakDemand = Number(item.PeakDemandKW || item.PeakDemand || 0);
 
                 renderPeakGauge();
             },
 
             error: function (xhr) {
                 console.log(xhr.responseText);
+                showGaugeEmptyState("peakDemandGauge", "peakDemandGaugeLabel", "Unable to load peak demand data.");
             }
         });
     }
@@ -69,16 +60,47 @@
             success: function (response) {
                 var data = typeof response.d === "string" ? JSON.parse(response.d) : response.d;
 
-                // Assuming your API returns: { PowerFactor: 0.9816, Time: "16:20:00" }
-                // Adjust property names (e.g., .Time or .RecordedAt) to match your DB model
                 var item = $.isArray(data) ? data[0] : data;
 
+                if (!item) {
+                    showGaugeEmptyState("powerFactorGauge", "powerFactorGaugeLabel", "No power factor data available for the selected date range.");
+                    return;
+                }
+
                 dashboardData.PowerFactor = Number(item.PowerFactor || 0);
-                dashboardData.PowerFactorTime = item.Time || "N/A";
+                dashboardData.PowerFactorTime = item.Time || "";
 
                 renderPowerFactorGauge();
+            },
+
+            error: function (xhr) {
+                console.log(xhr.responseText);
+                showGaugeEmptyState("powerFactorGauge", "powerFactorGaugeLabel", "Unable to load power factor data.");
             }
         });
+    }
+
+    // ==========================================
+    // EMPTY / ERROR STATE
+    // ==========================================
+    function showGaugeEmptyState(elementId, labelId, message) {
+        if (elementId === "peakDemandGauge" && peakGauge) {
+            peakGauge.destroy();
+            peakGauge = null;
+        }
+        if (elementId === "powerFactorGauge" && pfGauge) {
+            pfGauge.destroy();
+            pfGauge = null;
+        }
+        $("#" + elementId).html('<div style="padding:40px 10px;color:#94a3b8;font-size:13px;">' + message + '</div>');
+        setGaugeLabel(labelId, message, "#94a3b8");
+    }
+
+    // ==========================================
+    // GAUGE LABEL / SUBTITLE HELPERS
+    // ==========================================
+    function setGaugeLabel(labelId, text, color) {
+        $("#" + labelId).text(text).css("color", color);
     }
 
     // ==========================================
@@ -105,58 +127,45 @@
             "kW",
             "peak"
         );
+
+        var ratio = maxValue > 0 ? value / maxValue : 0;
+        if (ratio >= 0.85) {
+            setGaugeLabel("peakDemandGaugeLabel", "Critical Load — near capacity", "#ef4444");
+        } else if (ratio >= 0.60) {
+            setGaugeLabel("peakDemandGaugeLabel", "High Load", "#f59e0b");
+        } else {
+            setGaugeLabel("peakDemandGaugeLabel", "Normal Load", "#10b981");
+        }
     }
 
     // ==========================================
     // POWER FACTOR GAUGE
     // ==========================================
     function renderPowerFactorGauge() {
-        if (pfGauge) pfGauge.destroy();
 
-        pfGauge = Highcharts.chart("powerFactorGauge", {
-            chart: { type: "gauge", backgroundColor: "transparent", width: 450, height: 280 },
-            title: { text: "" },
+        if (pfGauge) {
+            pfGauge.destroy();
+        }
 
-            // 1. ENABLE TOOLTIP
-            tooltip: {
-                enabled: true,
-                useHTML: true,
-                formatter: function () {
-                    return '<div style="padding:8px;">' +
-                           '<b>Time:</b> ' + this.point.time + '<br/>' +
-                           '<b>Value:</b> ' + this.y.toFixed(4) +
-                           '</div>';
-                }
-            },
+        pfGauge = createGauge(
+            "powerFactorGauge",
+            "",
+            0,
+            1,
+            dashboardData.PowerFactor,
+            "PF",
+            "pf",
+            4
+        );
 
-            pane: { startAngle: -90, endAngle: 89.9, center: ["50%", "82%"], size: "105%" },
-            yAxis: {
-                min: 0, max: 1,
-                plotBands: [
-                    { from: 0, to: 0.80, color: "#ef4444", thickness: 16 },
-                    { from: 0.80, to: 0.95, color: "#f59e0b", thickness: 16 },
-                    { from: 0.95, to: 1, color: "#10b981", thickness: 16 }
-                ]
-            },
-
-            // 2. PASS TIME INTO THE DATA SERIES
-            series: [{
-                data: [{
-                    y: dashboardData.PowerFactor,
-                    time: dashboardData.PowerFactorTime
-                }],
-                dataLabels: {
-                    useHTML: true,
-                    y: 40,
-                    formatter: function () {
-                        return '<div style="text-align:center;color:#172033;font-size:28px;font-weight:800;">' +
-                               this.y.toFixed(4) +
-                               '<span style="font-size:14px;color:#94a3b8;"> PF</span></div>';
-                    }
-                }
-            }],
-            credits: { enabled: false }
-        });
+        var pf = dashboardData.PowerFactor;
+        if (pf >= 0.95) {
+            setGaugeLabel("powerFactorGaugeLabel", "Excellent Power Factor", "#10b981");
+        } else if (pf >= 0.80) {
+            setGaugeLabel("powerFactorGaugeLabel", "Moderate Power Factor", "#f59e0b");
+        } else {
+            setGaugeLabel("powerFactorGaugeLabel", "Poor Power Factor — action required", "#ef4444");
+        }
     }
 
     // ==========================================
@@ -170,6 +179,7 @@
         value,
         unit,
         type,
+        decimals,
         width,
         height
     ) {
@@ -293,9 +303,13 @@
 
                     formatter: function () {
 
+                        var displayValue = (decimals || decimals === 0)
+                            ? Number(this.y).toFixed(decimals)
+                            : Number(this.y).toLocaleString('en-IN');
+
                         return (
                             '<div style="text-align:center;color:#172033;font-size:28px;font-weight:800;font-family:system-ui;">' +
-                            Number(this.y).toLocaleString('en-IN') +
+                            displayValue +
                             '<span style="font-size:14px;font-weight:500;color:#94a3b8;margin-left:4px;"> ' +
                             unit +
                             '</span>' +

@@ -26,7 +26,7 @@ namespace Bal
         public string Note { get; set; }
         public string DBName { get; set; }
 
-        public clsException(Exception ex, TypeOfError _errorType)
+        public clsException(Exception ex, TypeOfError _errorType) : base(ex.Message, ex)
         {
             this.Errortime = DateTime.Now;
             this.ApplicationName = ErrorLog.ApplicationName;

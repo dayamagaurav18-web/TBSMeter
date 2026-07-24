@@ -1,4 +1,4 @@
-﻿<%@ page title="BTU & Thermal Energy Dashboard" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="BTUThermalEnergy, App_Web_4pcudxez" %>
+﻿<%@ page title="BTU & Thermal Energy Dashboard" language="C#" masterpagefile="~/Site.master" autoeventwireup="true" inherits="BTUThermalEnergy, App_Web_mq3q505f" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="Server">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
