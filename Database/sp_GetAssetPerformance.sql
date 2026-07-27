@@ -17,17 +17,17 @@ GO
 --   LiveKW - literally the average of the KWH_<asset>_value columns (the
 --     cumulative energy register), NOT the Watts_<asset>_value (kW) columns,
 --     per explicit instruction even though the values aren't physical kW.
---   Utilization - computed only for Chiller 02, from dbo.Chiller_Data's
---     COMPRESSOR_RUNHR_CHILLER_2_value_hr (run-hour meter), as:
+--   Utilization - computed for Chiller 01/02/03, from dbo.Chiller_Data's
+--     COMPRESSOR_RUNHR_CHILLER_<n>_value_hr (run-hour meters), as:
 --       (last valid run-hr value of the day - first valid run-hr value)
 --       / (elapsed hours between those two timestamps) * 100
---     Only rows where COMPRESSOR_RUNHR_CHILLER_2_status = '{ok}' are
+--     Only rows where COMPRESSOR_RUNHR_CHILLER_<n>_status = '{ok}' are
 --     considered, matching the {ok}-status filtering convention used for the
 --     KWH/PF meters above. Returns NULL (not 0) when there's fewer than two
 --     valid readings, the elapsed time is zero, or the run-hr counter
 --     decreased (e.g. a meter reset) - none of those cases produce a
 --     meaningful percentage. No other asset has a run-hour meter, so
---     Utilization is NULL for every asset besides Chiller 02, per request.
+--     Utilization is NULL for every asset besides the three chillers.
 --   HealthStatus - not specified in the request; derived from PowerFactor
 --     using the same thresholds as the PF gauge elsewhere on this dashboard
 --     (>=0.97 Healthy, >=0.95 Warning, else Critical).
@@ -80,7 +80,7 @@ BEGIN
 
     ;WITH AssetDefinitions AS
     (
-        SELECT 1  AS ID, N'CHWS_Pumps_Fans'    AS MeterSuffix, N'CW Pumps'        AS MachineName, N'CHWS'    AS Department UNION ALL
+        SELECT 1  AS ID, N'CHWS_Pumps_Fans'    AS MeterSuffix, N'Pumps and CT fans' AS MachineName, N'CHWS'    AS Department UNION ALL
         SELECT 2,        N'Chiller_1',                          N'Chiller 01',                    N'CHWS'    UNION ALL
         SELECT 3,        N'Chiller_2',                          N'Chiller 02',                    N'CHWS'    UNION ALL
         SELECT 4,        N'Chiller_3',                          N'Chiller 03',                    N'CHWS'    UNION ALL
@@ -108,16 +108,16 @@ BEGIN
     INTO #Readings
     FROM dbo.tblEMDDetails E
     CROSS APPLY (VALUES
-        (N'CHWS_Pumps_Fans',    CASE WHEN E.KWH_CHWS_Pumps_Fans_status    = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_CHWS_Pumps_Fans_value)    END, E.KWH_CHWS_Pumps_Fans_status,    CASE WHEN E.PF_CHWS_Pumps_Fans_status    = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_CHWS_Pumps_Fans_value)    END),
-        (N'Chiller_1',          CASE WHEN E.KWH_Chiller_1_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_1_value)          END, E.KWH_Chiller_1_status,          CASE WHEN E.PF_Chiller_1_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_1_value)          END),
-        (N'Chiller_2',          CASE WHEN E.KWH_Chiller_2_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_2_value)          END, E.KWH_Chiller_2_status,          CASE WHEN E.PF_Chiller_2_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_2_value)          END),
-        (N'Chiller_3',          CASE WHEN E.KWH_Chiller_3_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_3_value)          END, E.KWH_Chiller_3_status,          CASE WHEN E.PF_Chiller_3_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_3_value)          END),
-        (N'HWS_SEC_PUMP_Blk_1', CASE WHEN E.KWH_HWS_SEC_PUMP_Blk_1_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_SEC_PUMP_Blk_1_value) END, E.KWH_HWS_SEC_PUMP_Blk_1_status, CASE WHEN E.PF_HWS_SEC_PUMP_Blk_1_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_SEC_PUMP_Blk_1_value) END),
-        (N'Heat_Pump_1',        CASE WHEN E.KWH_Heat_Pump_1_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Heat_Pump_1_value)        END, E.KWH_Heat_Pump_1_status,        CASE WHEN E.PF_Heat_Pump_1_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Heat_Pump_1_value)        END),
-        (N'Heat_Pump_2',        CASE WHEN E.KWH_Heat_Pump_2_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Heat_Pump_2_value)        END, E.KWH_Heat_Pump_2_status,        CASE WHEN E.PF_Heat_Pump_2_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Heat_Pump_2_value)        END),
-        (N'HWS_Pumps',          CASE WHEN E.KWH_HWS_Pumps_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_Pumps_value)          END, E.KWH_HWS_Pumps_status,          CASE WHEN E.PF_HWS_Pumps_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_Pumps_value)          END),
-        (N'HWS_SEC_PUMP_Blk_2', CASE WHEN E.KWH_HWS_SEC_PUMP_Blk_2_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_SEC_PUMP_Blk_2_value) END, E.KWH_HWS_SEC_PUMP_Blk_2_status, CASE WHEN E.PF_HWS_SEC_PUMP_Blk_2_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_SEC_PUMP_Blk_2_value) END),
-        (N'Lighting',           CASE WHEN E.KWH_Lighting_status           = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Lighting_value)           END, E.KWH_Lighting_status,           CASE WHEN E.PF_Lighting_status           = N'{ok}' THEN TRY_CONVERT(DECIMAL(10,4), E.PF_Lighting_value)           END)
+        (N'CHWS_Pumps_Fans',    CASE WHEN E.KWH_CHWS_Pumps_Fans_status    = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_CHWS_Pumps_Fans_value)    END, E.KWH_CHWS_Pumps_Fans_status,    CASE WHEN E.PF_CHWS_Pumps_Fans_status    = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_CHWS_Pumps_Fans_value))    END),
+        (N'Chiller_1',          CASE WHEN E.KWH_Chiller_1_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_1_value)          END, E.KWH_Chiller_1_status,          CASE WHEN E.PF_Chiller_1_status          = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_1_value))          END),
+        (N'Chiller_2',          CASE WHEN E.KWH_Chiller_2_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_2_value)          END, E.KWH_Chiller_2_status,          CASE WHEN E.PF_Chiller_2_status          = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_2_value))          END),
+        (N'Chiller_3',          CASE WHEN E.KWH_Chiller_3_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Chiller_3_value)          END, E.KWH_Chiller_3_status,          CASE WHEN E.PF_Chiller_3_status          = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Chiller_3_value))          END),
+        (N'HWS_SEC_PUMP_Blk_1', CASE WHEN E.KWH_HWS_SEC_PUMP_Blk_1_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_SEC_PUMP_Blk_1_value) END, E.KWH_HWS_SEC_PUMP_Blk_1_status, CASE WHEN E.PF_HWS_SEC_PUMP_Blk_1_status = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_SEC_PUMP_Blk_1_value)) END),
+        (N'Heat_Pump_1',        CASE WHEN E.KWH_Heat_Pump_1_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Heat_Pump_1_value)        END, E.KWH_Heat_Pump_1_status,        CASE WHEN E.PF_Heat_Pump_1_status        = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Heat_Pump_1_value))        END),
+        (N'Heat_Pump_2',        CASE WHEN E.KWH_Heat_Pump_2_status        = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Heat_Pump_2_value)        END, E.KWH_Heat_Pump_2_status,        CASE WHEN E.PF_Heat_Pump_2_status        = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Heat_Pump_2_value))        END),
+        (N'HWS_Pumps',          CASE WHEN E.KWH_HWS_Pumps_status          = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_Pumps_value)          END, E.KWH_HWS_Pumps_status,          CASE WHEN E.PF_HWS_Pumps_status          = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_Pumps_value))          END),
+        (N'HWS_SEC_PUMP_Blk_2', CASE WHEN E.KWH_HWS_SEC_PUMP_Blk_2_status = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_HWS_SEC_PUMP_Blk_2_value) END, E.KWH_HWS_SEC_PUMP_Blk_2_status, CASE WHEN E.PF_HWS_SEC_PUMP_Blk_2_status = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_HWS_SEC_PUMP_Blk_2_value)) END),
+        (N'Lighting',           CASE WHEN E.KWH_Lighting_status           = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), E.KWH_Lighting_value)           END, E.KWH_Lighting_status,           CASE WHEN E.PF_Lighting_status           = N'{ok}' THEN ABS(TRY_CONVERT(DECIMAL(10,4), E.PF_Lighting_value))           END)
     ) V(MeterSuffix, KWHValue, KWHStatusRaw, PFValue)
     WHERE E.ReadingDateTime >= @SelectedDate
       AND E.ReadingDateTime < @NextDateExclusive;
@@ -147,36 +147,45 @@ BEGIN
     INTO #LastStatus
     FROM #Readings;
 
-    -- Chiller 02 compressor run-hour readings for the selected day, used only
-    -- for Utilization. Chiller_Data is a separate table from tblEMDDetails
-    -- (one column per meter, not row-per-meter), so it's queried on its own
-    -- rather than folded into #Readings above.
+    -- Compressor run-hour readings for the selected day, one row per
+    -- (timestamp, chiller), used only for Utilization. Chiller_Data is a
+    -- separate table from tblEMDDetails (one column per meter, not
+    -- row-per-meter), so it's queried on its own rather than folded into
+    -- #Readings above.
     SELECT
-        [timestamp] AS ReadingDateTime,
-        TRY_CONVERT(DECIMAL(19,4), [COMPRESSOR_RUNHR_CHILLER_2_value_hr]) AS RunHrValue
+        C.[timestamp] AS ReadingDateTime,
+        V.MeterSuffix,
+        V.RunHrValue
     INTO #ChillerRunHr
-    FROM dbo.Chiller_Data
-    WHERE [COMPRESSOR_RUNHR_CHILLER_2_status] = N'{ok}'
-      AND [timestamp] >= @SelectedDate
-      AND [timestamp] < @NextDateExclusive;
+    FROM dbo.Chiller_Data C
+    CROSS APPLY (VALUES
+        (N'Chiller_1', CASE WHEN C.[COMPRESSOR_RUNHR_CHILLER_1_status] = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), C.[COMPRESSOR_RUNHR_CHILLER_1_value_hr]) END),
+        (N'Chiller_2', CASE WHEN C.[COMPRESSOR_RUNHR_CHILLER_2_status] = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), C.[COMPRESSOR_RUNHR_CHILLER_2_value_hr]) END),
+        (N'Chiller_3', CASE WHEN C.[COMPRESSOR_RUNHR_CHILLER_3_status] = N'{ok}' THEN TRY_CONVERT(DECIMAL(19,4), C.[COMPRESSOR_RUNHR_CHILLER_3_value_hr]) END)
+    ) V(MeterSuffix, RunHrValue)
+    WHERE C.[timestamp] >= @SelectedDate
+      AND C.[timestamp] < @NextDateExclusive;
 
     ;WITH RunHrBounds AS
     (
         SELECT
+            MeterSuffix,
             RunHrValue,
             ReadingDateTime,
-            ROW_NUMBER() OVER (ORDER BY ReadingDateTime ASC)  AS RowAsc,
-            ROW_NUMBER() OVER (ORDER BY ReadingDateTime DESC) AS RowDesc
+            ROW_NUMBER() OVER (PARTITION BY MeterSuffix ORDER BY ReadingDateTime ASC)  AS RowAsc,
+            ROW_NUMBER() OVER (PARTITION BY MeterSuffix ORDER BY ReadingDateTime DESC) AS RowDesc
         FROM #ChillerRunHr
         WHERE RunHrValue IS NOT NULL
     )
     SELECT
+        MeterSuffix,
         MAX(CASE WHEN RowAsc  = 1 THEN RunHrValue        END) AS FirstRunHr,
         MAX(CASE WHEN RowAsc  = 1 THEN ReadingDateTime    END) AS FirstTimestamp,
         MAX(CASE WHEN RowDesc = 1 THEN RunHrValue        END) AS LastRunHr,
         MAX(CASE WHEN RowDesc = 1 THEN ReadingDateTime    END) AS LastTimestamp
     INTO #ChillerUtilization
-    FROM RunHrBounds;
+    FROM RunHrBounds
+    GROUP BY MeterSuffix;
 
     ;WITH AssetEnergy AS
     (
@@ -202,9 +211,10 @@ BEGIN
         FROM #Readings
         GROUP BY MeterSuffix
     ),
-    Chiller2Utilization AS
+    ChillerUtilizationPct AS
     (
         SELECT
+            MeterSuffix,
             CASE
                 WHEN LastTimestamp IS NOT NULL
                  AND FirstTimestamp IS NOT NULL
@@ -223,10 +233,7 @@ BEGIN
         D.MachineName,
         D.Department,
         CAST(ISNULL(AA.AvgLiveKW, 0) AS DECIMAL(18,2)) AS LiveKW,
-        CASE
-            WHEN D.MeterSuffix = N'Chiller_2' THEN CAST(CU.UtilizationPct AS DECIMAL(10,2))
-            ELSE NULL
-        END AS Utilization,
+        CAST(CU.UtilizationPct AS DECIMAL(10,2)) AS Utilization,
         CASE
             WHEN ISNULL(AA.AvgPowerFactor, 0) >= 0.97 THEN N'Healthy'
             WHEN ISNULL(AA.AvgPowerFactor, 0) >= 0.95 THEN N'Warning'
@@ -242,7 +249,7 @@ BEGIN
     LEFT JOIN AssetAverages AA   ON AA.MeterSuffix = D.MeterSuffix
     LEFT JOIN AssetEnergy AE     ON AE.MeterSuffix = D.MeterSuffix
     LEFT JOIN AssetLastStatus AL ON AL.MeterSuffix = D.MeterSuffix
-    CROSS JOIN Chiller2Utilization CU
+    LEFT JOIN ChillerUtilizationPct CU ON CU.MeterSuffix = D.MeterSuffix
     ORDER BY D.ID
     -- RECOMPILE: the #temp tables above already force fresh statistics for
     -- their own scans, but this final statement can still reuse a cached plan
