@@ -1,5 +1,5 @@
-﻿<%@ Page Title="Real-Time Monitoring" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true"
-    CodeFile="RealTimeMonitoring.aspx.cs" Inherits="RealTimeMonitoring" %>
+﻿<%@ Page Title="Real-Time Monitoring" Language="C#" MasterPageFile="~/Site.master"
+    AutoEventWireup="true" CodeFile="RealTimeMonitoring.aspx.cs" Inherits="RealTimeMonitoring" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <link href="assets/js/all.min.css" rel="stylesheet" type="text/css" />
@@ -148,190 +148,204 @@
     }
 </style>
 </asp:Content>
-
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-<div class="main">
-
-  <div class="panel">
-    <div class="panel-hdr">
-      <div class="card-title">Chilled Water System</div>
-      <div class="ph-pills">
-      </div>
-    </div>
-    <div class="diagram" id="cd">
-      <svg class="svg-layer" id="cs"></svg>
-      <div class="hier-h">
-
-        <div class="col">
-          <div class="node on" id="c-ct">
-            <div class="n-icon">🌀</div>
-            <div class="n-name">Cooling Tower</div>
-            <div class="n-val">121<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="node on" id="c-cp">
-            <div class="n-icon">🚰</div>
-            <div class="n-name">Condenser Pump</div>
-            <div class="n-val">72<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="node on" id="c-ch1">
-            <div class="n-icon">❄️</div>
-            <div class="n-name">Chiller 1</div>
-            <div class="n-val">329<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-          <div class="node warn" id="c-ch2">
-            <div class="alert-badge">!</div>
-            <div class="n-icon">⚠️</div>
-            <div class="n-name">Chiller 2</div>
-            <div class="n-val">250<sup>kW</sup></div>
-            <div class="n-status off"><span class="dot off"></span>Off</div>
-          </div>
-          <div class="node on" id="c-ch3">
-            <div class="n-icon">❄️</div>
-            <div class="n-name">Chiller 3</div>
-            <div class="n-val">296<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-        </div>
-
-        <div class="col">
-          <div class="node on" id="c-sp">
-            <div class="n-icon">🔄</div>
-            <div class="n-name">Sec Pump</div>
-            <div class="n-val">139<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-          <div class="node on" id="c-pp">
-            <div class="n-icon">🔄</div>
-            <div class="n-name">Pri Pump</div>
-            <div class="n-val">156<sup>kW</sup></div>
-            <div class="n-status on"><span class="dot on"></span>On</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-hdr">
-        <div class="card-title">Hot Water System</div>
-        <div class="ph-pills"></div>
-    </div>
-
-    <div class="diagram" id="hd">
-        <svg class="svg-layer" id="hs"></svg>
-
-        <div class="hier-h">
-
-            <!-- Chilled Water -->
-            <div class="col">
-                <div class="node on" id="h-cw">
-                    <div class="n-icon">💧</div>
-                    <div class="n-name">Chilled Water</div>
-
-                    <div class="n-val" id="lblChilledWater">
-                        0<sup>kW</sup>
+    <div class="main">
+        <div class="panel">
+            <div class="panel-hdr">
+                <div class="card-title">
+                    Chilled Water System</div>
+                <div class="ph-pills">
+                </div>
+            </div>
+            <div class="diagram" id="cd">
+                <svg class="svg-layer" id="cs"></svg>
+                <div class="hier-h">
+                    <div class="col">
+                        <div class="node on" id="c_ct">
+                            <div class="n-icon">
+                                🌀</div>
+                            <div class="n-name">
+                                Cooling Tower</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status on" id="c_ctDot">
+                                <span class="dot on" id="sc_ctDot"></span><span class="status-text">Off</span>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="n-status on" id="stsChilledWater">
-                        <span class="dot on"></span>On
+                    <div class="col">
+                        <div class="node on" id="c_cp">
+                            <div class="n-icon">
+                                🚰</div>
+                            <div class="n-name">
+                                Condenser Pump</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status on" id="c_cpDot">
+                                <span class="dot on" id="sc_cpDot"></span><span class="status-text">Off</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="node on" id="c_ch1">
+                            <div class="n-icon">
+                                ❄️</div>
+                            <div class="n-name">
+                                Chiller 1</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status on" id="ch1Dot">
+                                <span class="dot on" id="sch1Dot"></span><span class="status-text">Off</span>
+                            </div>
+                        </div>
+                        <div class="node warn" id="c_ch2">
+                            <%--  <div class="alert-badge">
+                                !</div>--%>
+                            <div class="n-icon">
+                                ⚠️</div>
+                            <div class="n-name">
+                                Chiller 2</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status off" id="ch2Dot">
+                                <span class="dot off" id="sch2Dot"></span><span class="status-text">Off</span>
+                            </div>
+                        </div>
+                        <div class="node on" id="c_ch3">
+                            <div class="n-icon">
+                                ❄️</div>
+                            <div class="n-name">
+                                Chiller 3</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status on" id="ch3Dot">
+                                <span class="dot on" id="Sch3Dot"></span><span class="status-text">Off</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="node on" id="c_sp">
+                            <div class="n-icon">
+                                🔄</div>
+                            <div class="n-name">
+                                Sec Pump</div>
+                            <div class="n-val">
+                                <span class="val">0</span><su8p>kW</sup></div>
+                            <div class="n-status on" id="spDot">
+                                <span class="dot on" id="sspDot"></span><span class="status-text">Off</span></div>
+                        </div>
+                        <div class="node on" id="c_pp">
+                            <div class="n-icon">
+                                🔄</div>
+                            <div class="n-name">
+                                Pri Pump</div>
+                            <div class="n-val">
+                                <span class="val">0</span><sup>kW</sup></div>
+                            <div class="n-status on" id="ppDot">
+                                <span class="dot on" id="sppDot"></span><span class="status-text">Off</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Heat Pumps -->
-            <div class="col">
-
-                <div class="node off" id="h-hp1">
-                    <div class="n-icon">🔥</div>
-                    <div class="n-name">Heat Pump 1</div>
-
-                    <div class="n-val" id="lblHeatPump1">
-                        0<sup>kW</sup>
-                    </div>
-
-                    <div class="n-status off" id="stsHeatPump1">
-                        <span class="dot off"></span>Off
-                    </div>
+        </div>
+        <div class="panel">
+            <div class="panel-hdr">
+                <div class="card-title">
+                    Hot Water System</div>
+                <div class="ph-pills">
                 </div>
-
-                <div class="node off" id="h-hp2">
-                    <div class="n-icon">🔥</div>
-                    <div class="n-name">Heat Pump 2</div>
-
-                    <div class="n-val" id="lblHeatPump2">
-                        0<sup>kW</sup>
-                    </div>
-
-                    <div class="n-status off" id="stsHeatPump2">
-                        <span class="dot off"></span>Off
-                    </div>
-                </div>
-
             </div>
-
-            <!-- Pumps -->
-            <div class="col">
-
-    <div class="node on" id="h-sp1">
-        <div class="n-icon">🔄</div>
-        <div class="n-name">Sec Pump 1</div>
-
-        <div class="n-val" id="lblSecPump1">
-            0<sup>kW</sup>
-        </div>
-
-        <div class="n-status on">
-            <span class="dot on"></span>On
+            <div class="diagram" id="hd">
+                <svg class="svg-layer" id="hs"></svg>
+                <div class="hier-h">
+                    <!-- Chilled Water -->
+                    <div class="col">
+                        <div class="node on" id="h_cw">
+                            <div class="n-icon">
+                                💧</div>
+                            <div class="n-name">
+                                Chilled Water</div>
+                            <div class="n-val" id="lblChilledWater">
+                                <span class="val">0</span><sup>kW</sup>
+                            </div>
+                            <div class="n-status on" id="stsChilledWater">
+                                <span class="dot on"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Heat Pumps -->
+                    <div class="col">
+                        <div class="node off" id="h_hp1">
+                            <div class="n-icon">
+                                🔥</div>
+                            <div class="n-name">
+                                Heat Pump 1</div>
+                            <div class="n-val" id="lblHeatPump1">
+                                <span class="val">0</span><sup>kW</sup>
+                            </div>
+                            <div class="n-status off" id="stsHeatPump1">
+                                <span class="dot off"></span>
+                            </div>
+                        </div>
+                        <div class="node off" id="h_hp2">
+                            <div class="n-icon">
+                                🔥</div>
+                            <div class="n-name">
+                                Heat Pump 2</div>
+                            <div class="n-val" id="lblHeatPump2">
+                                <span class="val">0</span><sup>kW</sup>
+                            </div>
+                            <div class="n-status off" id="stsHeatPump2">
+                                <span class="dot off"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pumps -->
+                    <div class="col">
+                        <div class="node on" id="h_sp1">
+                            <div class="n-icon">
+                                🔄</div>
+                            <div class="n-name">
+                                Sec Pump 1</div>
+                            <div class="n-val" id="lblSecPump1">
+                                <span class="val">0</span><sup>kW</sup>
+                            </div>
+                            <div class="n-status on">
+                                <span class="dot on"></span>
+                            </div>
+                        </div>
+                        <div class="node on" id="h_sp2">
+                            <div class="n-icon">
+                                🔄</div>
+                            <div class="n-name">
+                                Sec Pump 2</div>
+                            <div class="n-val" id="lblSecPump2">
+                               <span class="val">0</span> <sup>kW</sup>
+                            </div>
+                            <div class="n-status on">
+                                <span class="dot on"></span>
+                            </div>
+                        </div>
+                        <div class="node off" id="h_hwp">
+                            <div class="n-icon">
+                                🌡️</div>
+                            <div class="n-name">
+                                Heat Water Pump</div>
+                            <div class="n-val" id="lblHeatWaterPump">
+                               <span class="val">0</span> <sup>kW</sup>
+                            </div>
+                            <div class="n-status off">
+                                <span class="dot off"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-
-    <div class="node on" id="h-sp2">
-        <div class="n-icon">🔄</div>
-        <div class="n-name">Sec Pump 2</div>
-
-        <div class="n-val" id="lblSecPump2">
-            0<sup>kW</sup>
-        </div>
-
-        <div class="n-status on">
-            <span class="dot on"></span>On
-        </div>
-    </div>
-
-    <div class="node off" id="h-hwp">
-        <div class="n-icon">🌡️</div>
-        <div class="n-name">Heat Water Pump</div>
-
-        <div class="n-val" id="lblHeatWaterPump">
-            0<sup>kW</sup>
-        </div>
-
-        <div class="n-status off">
-            <span class="dot off"></span>Off
-        </div>
-    </div>
-
-</div>
-
-        </div>
-    </div>
-</div>
-
-</div>
 </asp:Content>
-
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContaintEndassett" runat="Server">
-<script>
+    <script>
 // Clock (Added safe check to ensure script execution doesn't halt if #clock element is absent)
 function tick(){
   const clockElement = document.getElementById('clock');
@@ -355,6 +369,18 @@ function rel(el, container){
     left:   er.left - cr.left + scrollLeft,
     right:  er.left - cr.left + scrollLeft + er.width,
   };
+}
+
+// Reads the real ON/OFF state directly from the DOM node's class list.
+// This is what makes the flow lines dynamic instead of hardcoded true/false.
+function isNodeOn(nodeId){
+  const el = document.getElementById(nodeId);
+  return !!(el && el.classList.contains('on'));
+}
+
+// A connector is "active" only if BOTH endpoints are actually ON right now.
+function isLinkActive(nodeIdA, nodeIdB){
+  return isNodeOn(nodeIdA) && isNodeOn(nodeIdB);
 }
 
 // Horizontal straight line
@@ -410,113 +436,66 @@ function drawLines() {
 
         csv.innerHTML = '';
 
-        const ct = rel(document.getElementById('c-ct'), cd);
-        const cp = rel(document.getElementById('c-cp'), cd);
+        // NOTE: underscore ids to match the current markup (c_ct, c_cp, ...),
+        // not the old hyphenated ids (c-ct, c-cp, ...).
+        const ct  = rel(document.getElementById('c_ct'),  cd);
+        const cp  = rel(document.getElementById('c_cp'),  cd);
 
-        const ch1 = rel(document.getElementById('c-ch1'), cd);
-        const ch2 = rel(document.getElementById('c-ch2'), cd);
-        const ch3 = rel(document.getElementById('c-ch3'), cd);
+        const ch1 = rel(document.getElementById('c_ch1'), cd);
+        const ch2 = rel(document.getElementById('c_ch2'), cd);
+        const ch3 = rel(document.getElementById('c_ch3'), cd);
 
-        const sp = rel(document.getElementById('c-sp'), cd);
-        const pp = rel(document.getElementById('c-pp'), cd);
+        const sp  = rel(document.getElementById('c_sp'),  cd);
+        const pp  = rel(document.getElementById('c_pp'),  cd);
 
+        // Cooling Tower -> Condenser Pump
         hline(
-            csv,
-            ct.right,
-            ct.y,
-            cp.left,
-            cp.y,
-            true
+            csv, ct.right, ct.y, cp.left, cp.y,
+            isLinkActive('c_ct', 'c_cp')
         );
 
+        // Condenser Pump -> Chiller 1 / 2 / 3
         hcurve(
-            csv,
-            cp.right,
-            cp.y,
-            ch1.left,
-            ch1.y,
-            true,
-            30
+            csv, cp.right, cp.y, ch1.left, ch1.y,
+            isLinkActive('c_cp', 'c_ch1'), 30
+        );
+        hcurve(
+            csv, cp.right, cp.y, ch2.left, ch2.y,
+            isLinkActive('c_cp', 'c_ch2'), 20
+        );
+        hcurve(
+            csv, cp.right, cp.y, ch3.left, ch3.y,
+            isLinkActive('c_cp', 'c_ch3'), 30
         );
 
+        // Chiller 1 -> Sec Pump / Pri Pump
         hcurve(
-            csv,
-            cp.right,
-            cp.y,
-            ch2.left,
-            ch2.y,
-            false,
-            20
+            csv, ch1.right, ch1.y, sp.left, sp.y,
+            isLinkActive('c_ch1', 'c_sp'), 32
+        );
+        hcurve(
+            csv, ch1.right, ch1.y, pp.left, pp.y,
+            isLinkActive('c_ch1', 'c_pp'), 28
         );
 
+        // Chiller 2 -> Sec Pump / Pri Pump
         hcurve(
-            csv,
-            cp.right,
-            cp.y,
-            ch3.left,
-            ch3.y,
-            true,
-            30
+            csv, ch2.right, ch2.y, sp.left, sp.y,
+            isLinkActive('c_ch2', 'c_sp'), 28
+        );
+        hcurve(
+            csv, ch2.right, ch2.y, pp.left, pp.y,
+            isLinkActive('c_ch2', 'c_pp'), 28
         );
 
+        // Chiller 3 -> Sec Pump / Pri Pump
         hcurve(
-            csv,
-            ch1.right,
-            ch1.y,
-            sp.left,
-            sp.y,
-            true,
-            32
+            csv, ch3.right, ch3.y, sp.left, sp.y,
+            isLinkActive('c_ch3', 'c_sp'), 32
         );
-
         hcurve(
-            csv,
-            ch1.right,
-            ch1.y,
-            pp.left,
-            pp.y,
-            true,
-            28
-        );
-
-        hcurve(
-            csv,
-            ch2.right,
-            ch2.y,
-            sp.left,
-            sp.y,
-            false,
-            28
-        );
-
-        hcurve(
-            csv,
-            ch2.right,
-            ch2.y,
-            pp.left,
-            pp.y,
-            false,
-            28
-        );
-
-        hcurve(
-            csv,
-            ch3.right,
-            ch3.y,
-            sp.left,
-            sp.y,
-            true,
-            32
-        );
-
-        hcurve(
-            csv,
-            ch3.right,
-            ch3.y,
-            pp.left,
-            pp.y,
-            true,
-            28
+            csv, ch3.right, ch3.y, pp.left, pp.y,
+            isLinkActive('c_ch3', 'c_pp'), 28
         );
     }
 
@@ -536,118 +515,83 @@ function drawLines() {
 
         hsv.innerHTML = '';
 
-        const cw = rel(
-            document.getElementById('h-cw'),
-            hd
-        );
-
-        const hp1 = rel(
-            document.getElementById('h-hp1'),
-            hd
-        );
-
-        const hp2 = rel(
-            document.getElementById('h-hp2'),
-            hd
-        );
-
-        const sp1 = rel(
-            document.getElementById('h-sp1'),
-            hd
-        );
-
-        const sp2 = rel(
-            document.getElementById('h-sp2'),
-            hd
-        );
-
-        const hwp = rel(
-            document.getElementById('h-hwp'),
-            hd
-        );
+        const cw  = rel(document.getElementById('h_cw'),  hd);
+        const hp1 = rel(document.getElementById('h_hp1'), hd);
+        const hp2 = rel(document.getElementById('h_hp2'), hd);
+        const sp1 = rel(document.getElementById('h_sp1'), hd);
+        const sp2 = rel(document.getElementById('h_sp2'), hd);
+        const hwp = rel(document.getElementById('h_hwp'), hd);
 
         // Chilled Water → Heat Pump 1
         hcurve(
-            hsv,
-            cw.right,
-            cw.y,
-            hp1.left,
-            hp1.y,
-            true,
-            35
+            hsv, cw.right, cw.y, hp1.left, hp1.y,
+            isLinkActive('h_cw', 'h_hp1'), 35
         );
 
         // Chilled Water → Heat Pump 2
         hcurve(
-            hsv,
-            cw.right,
-            cw.y,
-            hp2.left,
-            hp2.y,
-            true,
-            35
+            hsv, cw.right, cw.y, hp2.left, hp2.y,
+            isLinkActive('h_cw', 'h_hp2'), 35
         );
 
         // Heat Pump 1 → Sec Pump 1
         hcurve(
-            hsv,
-            hp1.right,
-            hp1.y,
-            sp1.left,
-            sp1.y,
-            true,
-            35
+            hsv, hp1.right, hp1.y, sp1.left, sp1.y,
+            isLinkActive('h_hp1', 'h_sp1'), 35
         );
 
         // Heat Pump 1 → Heat Water Pump
         hcurve(
-            hsv,
-            hp1.right,
-            hp1.y,
-            hwp.left,
-            hwp.y,
-            true,
-            35
+            hsv, hp1.right, hp1.y, hwp.left, hwp.y,
+            isLinkActive('h_hp1', 'h_hwp'), 35
         );
 
         // Heat Pump 2 → Sec Pump 2
         hcurve(
-            hsv,
-            hp2.right,
-            hp2.y,
-            sp2.left,
-            sp2.y,
-            true,
-            35
+            hsv, hp2.right, hp2.y, sp2.left, sp2.y,
+            isLinkActive('h_hp2', 'h_sp2'), 35
         );
 
         // Heat Pump 2 → Heat Water Pump
         hcurve(
-            hsv,
-            hp2.right,
-            hp2.y,
-            hwp.left,
-            hwp.y,
-            true,
-            35
+            hsv, hp2.right, hp2.y, hwp.left, hwp.y,
+            isLinkActive('h_hp2', 'h_hwp'), 35
         );
     }
 }
 
+// Expose globally so the AJAX success handlers (Chilled Water / Hot Water
+// binding scripts) can call window.drawLines() right after they finish
+// toggling .on/.off classes, so the SVG reflects live status immediately
+// instead of waiting for the next load/resize event.
+window.drawLines = drawLines;
+
 // Added extra layout buffers to render cleanly after components paint onto screen
 window.addEventListener('load',   () => setTimeout(drawLines, 250));
 window.addEventListener('resize', () => setTimeout(drawLines, 100));
-</script>
-
+    </script>
+    <script>
+        function getTodayDate() {
+            var today = new Date();
+            var yyyy = today.getFullYear();
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); // months are 0-based
+            var dd = String(today.getDate()).padStart(2, '0');
+            return yyyy + '-' + mm + '-' + dd; alert(getTodayDate);
+        }
+    </script>
     <script src="assets/js/HotWaterSystemInformation_init.js" type="text/javascript"></script>
-
-    
-
     <script type="text/javascript">
         $(document).ready(function () {
-            HotWaterSystemInformation.init('2026-05-09');
+            var todayDate = getTodayDate();
+            HotWaterSystemInformation.init(getTodayDate);
+
         });
     </script>
-
-
+    <script src="assets/js/Chilledwatersysteminformation_init .js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var todayDate = getTodayDate();
+            ChilledWaterSystemInformation.init(getTodayDate);
+        });
+    </script>
 </asp:Content>

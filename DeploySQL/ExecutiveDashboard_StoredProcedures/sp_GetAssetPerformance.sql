@@ -17,8 +17,17 @@ GO
 --   LiveKW - literally the average of the KWH_<asset>_value columns (the
 --     cumulative energy register), NOT the Watts_<asset>_value (kW) columns,
 --     per explicit instruction even though the values aren't physical kW.
---   Utilization - left at 0 for every asset for now (not implemented) -
---     deferred per request.
+--   Utilization - computed only for Chiller 02, from dbo.Chiller_Data's
+--     COMPRESSOR_RUNHR_CHILLER_2_value_hr (run-hour meter), as:
+--       (last valid run-hr value of the day - first valid run-hr value)
+--       / (elapsed hours between those two timestamps) * 100
+--     Only rows where COMPRESSOR_RUNHR_CHILLER_2_status = '{ok}' are
+--     considered, matching the {ok}-status filtering convention used for the
+--     KWH/PF meters above. Returns NULL (not 0) when there's fewer than two
+--     valid readings, the elapsed time is zero, or the run-hr counter
+--     decreased (e.g. a meter reset) - none of those cases produce a
+--     meaningful percentage. No other asset has a run-hour meter, so
+--     Utilization is NULL for every asset besides Chiller 02, per request.
 --   HealthStatus - not specified in the request; derived from PowerFactor
 --     using the same thresholds as the PF gauge elsewhere on this dashboard
 --     (>=0.97 Healthy, >=0.95 Warning, else Critical).
@@ -47,7 +56,7 @@ BEGIN
             CAST(N'' AS NVARCHAR(50)) AS MachineName,
             CAST(N'' AS NVARCHAR(50)) AS Department,
             CAST(0 AS DECIMAL(18,2)) AS LiveKW,
-            CAST(0 AS DECIMAL(10,2)) AS Utilization,
+            CAST(NULL AS DECIMAL(10,2)) AS Utilization,
             CAST(N'' AS NVARCHAR(20)) AS HealthStatus,
             CAST(N'' AS NVARCHAR(10)) AS MachineStatus,
             CAST(0 AS DECIMAL(18,2)) AS TodayEnergy,
@@ -138,6 +147,37 @@ BEGIN
     INTO #LastStatus
     FROM #Readings;
 
+    -- Chiller 02 compressor run-hour readings for the selected day, used only
+    -- for Utilization. Chiller_Data is a separate table from tblEMDDetails
+    -- (one column per meter, not row-per-meter), so it's queried on its own
+    -- rather than folded into #Readings above.
+    SELECT
+        [timestamp] AS ReadingDateTime,
+        TRY_CONVERT(DECIMAL(19,4), [COMPRESSOR_RUNHR_CHILLER_2_value_hr]) AS RunHrValue
+    INTO #ChillerRunHr
+    FROM dbo.Chiller_Data
+    WHERE [COMPRESSOR_RUNHR_CHILLER_2_status] = N'{ok}'
+      AND [timestamp] >= @SelectedDate
+      AND [timestamp] < @NextDateExclusive;
+
+    ;WITH RunHrBounds AS
+    (
+        SELECT
+            RunHrValue,
+            ReadingDateTime,
+            ROW_NUMBER() OVER (ORDER BY ReadingDateTime ASC)  AS RowAsc,
+            ROW_NUMBER() OVER (ORDER BY ReadingDateTime DESC) AS RowDesc
+        FROM #ChillerRunHr
+        WHERE RunHrValue IS NOT NULL
+    )
+    SELECT
+        MAX(CASE WHEN RowAsc  = 1 THEN RunHrValue        END) AS FirstRunHr,
+        MAX(CASE WHEN RowAsc  = 1 THEN ReadingDateTime    END) AS FirstTimestamp,
+        MAX(CASE WHEN RowDesc = 1 THEN RunHrValue        END) AS LastRunHr,
+        MAX(CASE WHEN RowDesc = 1 THEN ReadingDateTime    END) AS LastTimestamp
+    INTO #ChillerUtilization
+    FROM RunHrBounds;
+
     ;WITH AssetEnergy AS
     (
         SELECT
@@ -161,6 +201,21 @@ BEGIN
             AVG(CASE WHEN PFValue  IS NOT NULL AND PFValue  <> 0 THEN PFValue  END) AS AvgPowerFactor
         FROM #Readings
         GROUP BY MeterSuffix
+    ),
+    Chiller2Utilization AS
+    (
+        SELECT
+            CASE
+                WHEN LastTimestamp IS NOT NULL
+                 AND FirstTimestamp IS NOT NULL
+                 AND LastTimestamp > FirstTimestamp
+                 AND LastRunHr >= FirstRunHr
+                THEN (LastRunHr - FirstRunHr)
+                     / (DATEDIFF(SECOND, FirstTimestamp, LastTimestamp) / 3600.0)
+                     * 100
+                ELSE NULL
+            END AS UtilizationPct
+        FROM #ChillerUtilization
     )
     SELECT
         D.ID,
@@ -168,7 +223,10 @@ BEGIN
         D.MachineName,
         D.Department,
         CAST(ISNULL(AA.AvgLiveKW, 0) AS DECIMAL(18,2)) AS LiveKW,
-        CAST(0 AS DECIMAL(10,2)) AS Utilization,
+        CASE
+            WHEN D.MeterSuffix = N'Chiller_2' THEN CAST(CU.UtilizationPct AS DECIMAL(10,2))
+            ELSE NULL
+        END AS Utilization,
         CASE
             WHEN ISNULL(AA.AvgPowerFactor, 0) >= 0.97 THEN N'Healthy'
             WHEN ISNULL(AA.AvgPowerFactor, 0) >= 0.95 THEN N'Warning'
@@ -184,6 +242,7 @@ BEGIN
     LEFT JOIN AssetAverages AA   ON AA.MeterSuffix = D.MeterSuffix
     LEFT JOIN AssetEnergy AE     ON AE.MeterSuffix = D.MeterSuffix
     LEFT JOIN AssetLastStatus AL ON AL.MeterSuffix = D.MeterSuffix
+    CROSS JOIN Chiller2Utilization CU
     ORDER BY D.ID
     -- RECOMPILE: the #temp tables above already force fresh statistics for
     -- their own scans, but this final statement can still reuse a cached plan

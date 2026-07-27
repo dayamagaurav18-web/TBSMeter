@@ -59,6 +59,7 @@
     <Compile Include="clsExecutiveDashboardDemandProfile.cs" />
     <Compile Include="clsExecutiveDashboardMonthlyConsumptionTrend.cs" />
     <Compile Include="clsExecutiveDashboardTargetVsActual.cs" />
+    <Compile Include="clsGetChilledWaterSystemInformation.cs" />
     <Compile Include="clsGetChilledWaterSystemStatus.cs" />
     <Compile Include="clsGetHeatWaterSystemStatus.cs" />
     <Compile Include="clsGetHotWaterSystemInformation.cs" />

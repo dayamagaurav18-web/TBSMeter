@@ -85,12 +85,12 @@
         heatWaterPump.toFixed(2) + "<sup> kW</sup>"
     );
 
-        updateStatus("#h-cw", chilledWater);
-        updateStatus("#h-hp1", heatPump1);
-        updateStatus("#h-hp2", heatPump2);
-        updateStatus("#h-sp1", secPump1);
-        updateStatus("#h-sp2", secPump2);
-        updateStatus("#h-hwp", heatWaterPump);
+        updateStatus("#h_cw", chilledWater);
+        updateStatus("#h_hp1", heatPump1);
+        updateStatus("#h_hp2", heatPump2);
+        updateStatus("#h_sp1", secPump1);
+        updateStatus("#h_sp2", secPump2);
+        updateStatus("#h_hwp", heatWaterPump);
     }
 
     // ==========================================

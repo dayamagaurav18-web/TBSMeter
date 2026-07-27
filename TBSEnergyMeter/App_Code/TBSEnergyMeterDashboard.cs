@@ -223,11 +223,19 @@ public class TBSEnergyMeterDashboard : WebService
 
     [WebMethod]
     [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+    public List<clsGetChilledWaterSystemInformation> ChilledWaterSystemInformation(string SelectedDate)
+    {
+        clsGetChilledWaterSystemInformationCollection obj = new clsGetChilledWaterSystemInformationCollection(SelectedDate);
+        return obj.lstGetChilledWaterSystemInformation;
+    }
+    [WebMethod]
+    [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
     public List<clsAssetPerformance> AssetPerformance(string SelectedDate)
     {
         clsAssetPerformanceCollection obj = new clsAssetPerformanceCollection(1, SelectedDate);
         return obj.lstAssetPerformance;
     }
+
 
 
     

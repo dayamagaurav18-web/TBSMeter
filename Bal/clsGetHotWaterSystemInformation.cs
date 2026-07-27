@@ -59,12 +59,13 @@ namespace Bal
         {
             try
             {
-                ChilledWaterValue = SqlDataReaderHelper.GetDouble(reader, "ChilledWaterValue");
-                WattsHeatPump1value = SqlDataReaderHelper.GetDouble(reader, "WattsHeatPump1value");
-                WattsHeatPump2value = SqlDataReaderHelper.GetDouble(reader, "WattsHeatPump2value");
-                WattsHWSSECPUMPBlk1value = SqlDataReaderHelper.GetDouble(reader, "WattsHWSSECPUMPBlk1value");
-                WattsHWSSECPUMPBlk2value = SqlDataReaderHelper.GetDouble(reader, "WattsHWSSECPUMPBlk2value");
-                WattsHWSPumpsvalue = SqlDataReaderHelper.GetDouble(reader, "WattsHWSPumpsvalue");
+
+                ChilledWaterValue = SqlDataReaderHelper.GetDouble(reader, "HWS_Pumps_Sum");
+                WattsHeatPump1value = SqlDataReaderHelper.GetDouble(reader, "HeatPump_1_Sum");
+                WattsHeatPump2value = SqlDataReaderHelper.GetDouble(reader, "HeatPump_2_Sum");
+                WattsHWSSECPUMPBlk1value = SqlDataReaderHelper.GetDouble(reader, "HWS_SecPump_Blk1_Sum");
+                WattsHWSSECPUMPBlk2value = SqlDataReaderHelper.GetDouble(reader, "HWS_SecPump_Blk2_Sum");
+                WattsHWSPumpsvalue = SqlDataReaderHelper.GetDouble(reader, "HWS_Pumps_Sum");
             }
             catch (clsException objEx)
             {
